@@ -1,0 +1,49 @@
+{
+  "name": "@plylang/set",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/algosail/ply-set.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "plylang build --exports",
+    "test": "plylang test",
+    "doc": "plylang docs --out README.md"
+  },
+  "ply": {
+    "source": "src",
+    "out": "dist",
+    "entry": "Set",
+    "language": 2
+  },
+  "devDependencies": {
+    "@plylang/plylang": "^2.0.6"
+  },
+  "dependencies": {
+    "@plylang/map": "1.0.0",
+    "@plylang/maybe": "1.0.0",
+    "@plylang/prelude": "2.0.0"
+  },
+  "exports": {
+    ".": {
+      "ply": "./dist/Set.d.ply",
+      "import": "./dist/Set.js"
+    },
+    "./Set": {
+      "ply": "./dist/Set.d.ply",
+      "import": "./dist/Set.js"
+    }
+  },
+  "description": "Persistent ordered set backed by Map for Ply"
+}

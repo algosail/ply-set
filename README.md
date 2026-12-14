@@ -4,7 +4,7 @@ Persistent ordered set backed by Map, with set algebra (union, intersection, dif
 
 ### Types
 
-#### `.Set ( a. Set ( Map a Unit ) ) ==`
+#### `.newtype Set a = ( Map a Unit ) ;`
 
 A persistent ordered set backed by Map.
 
@@ -19,7 +19,7 @@ A persistent ordered set backed by Map.
 
 ### Words
 
-#### `.mapSet ( Ord b => ( Set a ) ( a -- b ) -- ( Set b ) ) ::`
+#### `.def mapSet ( Ord b => ( Set a ) ( a -- b ) -- ( Set b ) ) ;`
 
 Maps each element and rebuilds an ordered set.
 
@@ -27,7 +27,7 @@ Maps each element and rebuilds an ordered set.
 < 1 2 3 > fromFoldable [ inc ] mapSet toArray  ' => < 2 3 4 >
 ```
 
-#### `.mapMaybeSet ( Ord b => ( Set a ) ( a -- ( Maybe b ) ) -- ( Set b ) ) ::`
+#### `.def mapMaybeSet ( Ord b => ( Set a ) ( a -- ( Maybe b ) ) -- ( Set b ) ) ;`
 
 Maps each element to a Maybe and collects all Just values into a set.
 
@@ -35,7 +35,7 @@ Maps each element to a Maybe and collects all Just values into a set.
 < 1 2 3 > fromFoldable [ dup 1 gt [ 10 add Just ] [ drop Nothing ] if ] mapMaybeSet toArray  ' => < 12 13 >
 ```
 
-#### `.filterSet ( Ord a => ( Set a ) ( a -- Bool ) -- ( Set a ) ) ::`
+#### `.def filterSet ( Ord a => ( Set a ) ( a -- Bool ) -- ( Set a ) ) ;`
 
 Keeps only elements matching the predicate.
 
@@ -43,11 +43,11 @@ Keeps only elements matching the predicate.
 < 1 2 3 4 > fromFoldable [ 2 gt ] filterSet toArray  ' => < 3 4 >
 ```
 
-#### `.partitionSet ( Ord a => ( Set a ) ( a -- Bool ) -- ( Set a ) ( Set a ) ) ::`
+#### `.def partitionSet ( Ord a => ( Set a ) ( a -- Bool ) -- ( Set a ) ( Set a ) ) ;`
 
 Splits the set into elements matching the predicate (lower) and the rest (upper).
 
-#### `.emptySet ( -- ( Set a ) ) ::`
+#### `.def emptySet ( -- ( Set a ) ) ;`
 
 An empty set.
 
@@ -55,7 +55,7 @@ An empty set.
 emptySet isEmpty  ' => true
 ```
 
-#### `.singleton ( a -- ( Set a ) ) ::`
+#### `.def singleton ( a -- ( Set a ) ) ;`
 
 A set containing a single element.
 
@@ -63,7 +63,7 @@ A set containing a single element.
 42 singleton toArray  ' => < 42 >
 ```
 
-#### `.isEmpty ( ( Set a ) -- Bool ) ::`
+#### `.def isEmpty ( ( Set a ) -- Bool ) ;`
 
 True when the set contains no elements.
 
@@ -71,7 +71,7 @@ True when the set contains no elements.
 1 singleton isEmpty  ' => false
 ```
 
-#### `.member ( Ord a => ( Set a ) a -- Bool ) ::`
+#### `.def member ( Ord a => ( Set a ) a -- Bool ) ;`
 
 True when the element belongs to the set.
 
@@ -80,7 +80,7 @@ True when the element belongs to the set.
 < 1 2 3 > fromFoldable 9 member  ' => false
 ```
 
-#### `.findMin ( ( Set a ) -- ( Maybe a ) ) ::`
+#### `.def findMin ( ( Set a ) -- ( Maybe a ) ) ;`
 
 Returns the smallest element in O(log n) time.
 
@@ -88,7 +88,7 @@ Returns the smallest element in O(log n) time.
 < 5 2 8 1 3 > fromFoldable findMin  ' => 1 Just
 ```
 
-#### `.findMax ( ( Set a ) -- ( Maybe a ) ) ::`
+#### `.def findMax ( ( Set a ) -- ( Maybe a ) ) ;`
 
 Returns the largest element in O(log n) time.
 
@@ -96,7 +96,7 @@ Returns the largest element in O(log n) time.
 < 5 2 8 1 3 > fromFoldable findMax  ' => 8 Just
 ```
 
-#### `.insert ( Ord a => ( Set a ) a -- ( Set a ) ) ::`
+#### `.def insert ( Ord a => ( Set a ) a -- ( Set a ) ) ;`
 
 Adds an element to the set.
 
@@ -104,7 +104,7 @@ Adds an element to the set.
 emptySet 2 insert 1 insert toArray  ' => < 1 2 >
 ```
 
-#### `.delete ( Ord a => ( Set a ) a -- ( Set a ) ) ::`
+#### `.def delete ( Ord a => ( Set a ) a -- ( Set a ) ) ;`
 
 Removes an element from the set if present.
 
@@ -112,7 +112,7 @@ Removes an element from the set if present.
 < 1 2 3 > fromFoldable 2 delete toArray  ' => < 1 3 >
 ```
 
-#### `.union ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ::`
+#### `.def union ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ;`
 
 Elements present in either set.
 
@@ -120,7 +120,7 @@ Elements present in either set.
 < 1 2 > fromFoldable < 2 3 4 > fromFoldable union toArray  ' => < 1 2 3 4 >
 ```
 
-#### `.unions ( Ord a, Foldable f => ( f ( Set a ) ) -- ( Set a ) ) ::`
+#### `.def unions ( Ord a, Foldable f => ( f ( Set a ) ) -- ( Set a ) ) ;`
 
 Union of all sets in a Foldable.
 
@@ -128,7 +128,7 @@ Union of all sets in a Foldable.
 < < 1 2 > fromFoldable < 2 3 4 > fromFoldable < 4 5 > fromFoldable > unions toArray  ' => < 1 2 3 4 5 >
 ```
 
-#### `.intersection ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ::`
+#### `.def intersection ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ;`
 
 Elements present in both sets.
 
@@ -136,7 +136,7 @@ Elements present in both sets.
 < 1 2 3 > fromFoldable < 2 3 4 > fromFoldable intersection toArray  ' => < 2 3 >
 ```
 
-#### `.difference ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ::`
+#### `.def difference ( Ord a => ( Set a ) ( Set a ) -- ( Set a ) ) ;`
 
 Elements in the lower set that are not in the upper set.
 
@@ -144,7 +144,7 @@ Elements in the lower set that are not in the upper set.
 < 1 2 3 > fromFoldable < 2 3 4 > fromFoldable difference toArray  ' => < 1 >
 ```
 
-#### `.subset ( Ord a => ( Set a ) ( Set a ) -- Bool ) ::`
+#### `.def subset ( Ord a => ( Set a ) ( Set a ) -- Bool ) ;`
 
 True when every element of the lower set belongs to the upper set.
 
@@ -153,7 +153,7 @@ True when every element of the lower set belongs to the upper set.
 < 1 4 > fromFoldable < 1 2 3 > fromFoldable subset  ' => false
 ```
 
-#### `.properSubset ( Ord a => ( Set a ) ( Set a ) -- Bool ) ::`
+#### `.def properSubset ( Ord a => ( Set a ) ( Set a ) -- Bool ) ;`
 
 True when the lower set is a strict subset of the upper set.
 
@@ -161,7 +161,7 @@ True when the lower set is a strict subset of the upper set.
 < 1 3 > fromFoldable < 1 2 3 > fromFoldable properSubset  ' => true
 ```
 
-#### `.disjoint ( Ord a => ( Set a ) ( Set a ) -- Bool ) ::`
+#### `.def disjoint ( Ord a => ( Set a ) ( Set a ) -- Bool ) ;`
 
 True when the two sets share no elements.
 
@@ -169,11 +169,11 @@ True when the two sets share no elements.
 < 1 2 > fromFoldable < 3 4 > fromFoldable disjoint  ' => true
 ```
 
-#### `.toArray ( ( Set a ) -- ( Array a ) ) ::`
+#### `.def toArray ( ( Set a ) -- ( Array a ) ) ;`
 
 All elements in ascending order.
 
-#### `.fromFoldable ( Ord a, Foldable f => ( f a ) -- ( Set a ) ) ::`
+#### `.def fromFoldable ( Ord a, Foldable f => ( f a ) -- ( Set a ) ) ;`
 
 Builds a set from any Foldable collection.
 
